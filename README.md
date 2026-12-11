@@ -24,7 +24,7 @@ Formerly named Unowned Gear.
 
 1. Install the [Melvor Mod Loader](https://www.nexusmods.com/melvoridle2/mods/2).
 2. Download the zip from the [Releases](https://github.com/robertrussell-dev/melvor2-gear-finder/releases) page
-   or from Nexus Mods.
+   or from [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/109).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files), so the file
    ends up as `mods\GearFinder\GearFinder.dll`.
 4. Start the game. `MelvorModLoader.log` in the game folder has a line `Mod loaded: GearFinder`.
