@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>GearFinder</AssemblyName>
+    <RootNamespace>GearFinder</RootNamespace>
+    <Version>1.0.0</Version>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <!-- The game install. Override on the command line: dotnet build -p:GameDir="D:\...\Melvor Idle 2" -->
+    <GameDir Condition="'$(GameDir)' == ''">E:\SteamLibrary\steamapps\common\Melvor Idle 2</GameDir>
+
+    <!-- Builds into out\GearFinder\ next to this project. Installing is a deliberate copy of that folder into
+         the game's mods folder (the game must be closed: it locks loaded DLLs). Override with -p:ModOut=<folder>. -->
+    <ModOut Condition="'$(ModOut)' == ''">$(MSBuildProjectDirectory)\out\$(AssemblyName)\</ModOut>
+    <OutputPath>$(ModOut)</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile against the loader, Godot and the game. Private=false: the running game already has them. -->
+    <Reference Include="MelvorModLoader">
+      <HintPath>$(GameDir)\data_MelvorModLoader_windows_x86_64\MelvorModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GamesByMalcs.Melvor2">
+      <HintPath>$(GameDir)\data_GamesByMalcs.Melvor2_windows_x86_64\GamesByMalcs.Melvor2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
